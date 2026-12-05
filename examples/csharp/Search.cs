@@ -10,7 +10,7 @@ using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
 http.DefaultRequestHeaders.Add("x-api-key", apiKey);
 
 var query =
-    "page=" + Uri.EscapeDataString("1");
+    "query=" + Uri.EscapeDataString("rolex");
 
 var response = await http.GetAsync("https://api.piloterr.com/v2/chrono24/search?" + query);
 var body = await response.Content.ReadAsStringAsync();

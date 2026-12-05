@@ -205,7 +205,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/chrono24/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "page": "1",
+        "query": "rolex",
     },
     timeout=120,
 )
@@ -238,7 +238,7 @@ type Chrono24Search = {
 };
 
 const params = new URLSearchParams({
-  "page": "1",
+  "query": "rolex",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/chrono24/search?${params}`, {
@@ -259,7 +259,7 @@ POST https://api.piloterr.com/v2/chrono24/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"page": "1"}
+{"query": "rolex"}
 ```
 </details>
 

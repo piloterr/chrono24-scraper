@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php search.php
 
 $params = http_build_query([
-    'page' => '1',
+    'query' => 'rolex',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/chrono24/search?' . $params);
