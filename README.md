@@ -15,8 +15,8 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Chrono24 Product API](#chrono24-product-api) | `/v2/chrono24/product` | 1 | Read a Chrono24 listing. |
-| [Chrono24 Search API](#chrono24-search-api) | `/v2/chrono24/search` | 3 | Search Chrono24 listings by keyword and watch filters. |
+| [Chrono24 Product API](#chrono24-product-api) | `/v2/chrono24/product` | 100 | Read a Chrono24 listing. |
+| [Chrono24 Search API](#chrono24-search-api) | `/v2/chrono24/search` | 300 | Search Chrono24 listings by keyword and watch filters. |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 Read a Chrono24 listing.
 
-`GET | POST https://api.piloterr.com/v2/chrono24/product` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/chrono24/product` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -162,7 +162,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Search Chrono24 listings by keyword and watch filters.
 
-`GET | POST https://api.piloterr.com/v2/chrono24/search` · **3 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/chrono24/search` · **300 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -351,7 +351,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/chrono24/product` **1**, `/v2/chrono24/search` **3**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/chrono24/product` **100**, `/v2/chrono24/search` **300**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Chrono24 API return?
 
