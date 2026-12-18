@@ -8,14 +8,14 @@
 
 The **Piloterr Chrono24 Scraper API** lets you extract public data from Chrono24 as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Chrono24 Product API** — Read a Chrono24 listing.
+- **Chrono24 Product API** — Chrono24 listing API: read a Chrono24 watch listing from its URL, with brand, model, reference, price, currency, case, movement and location.
 - **Chrono24 Search API** — Search Chrono24 listings by keyword and watch filters.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Chrono24 Product API](#chrono24-product-api) | `/v2/chrono24/product` | 100 | Read a Chrono24 listing. |
+| [Chrono24 Product API](#chrono24-product-api) | `/v2/chrono24/product` | 100 | Chrono24 listing API |
 | [Chrono24 Search API](#chrono24-search-api) | `/v2/chrono24/search` | 300 | Search Chrono24 listings by keyword and watch filters. |
 
 ## Table of contents
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Chrono24 Product API
 
-Read a Chrono24 listing.
+Chrono24 listing API: read a Chrono24 watch listing from its URL, with brand, model, reference, price, currency, case, movement and location.
 
 `GET | POST https://api.piloterr.com/v2/chrono24/product` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
