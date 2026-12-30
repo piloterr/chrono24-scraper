@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php product.php
 
 $params = http_build_query([
-    'query' => 'https://www.chrono24.com/rolex/submariner--id49860660.htm',
+    'query' => 'https://www.chrono24.com/rolex/submariner-no-date--id46178025.htm',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/chrono24/product?' . $params);

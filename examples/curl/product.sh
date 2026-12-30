@@ -5,4 +5,4 @@ set -euo pipefail
 
 curl -sS --fail-with-body -G "https://api.piloterr.com/v2/chrono24/product" \
   -H "x-api-key: ${PILOTERR_API_KEY}" \
-  --data-urlencode query=https://www.chrono24.com/rolex/submariner--id49860660.htm
+  --data-urlencode query=https://www.chrono24.com/rolex/submariner-no-date--id46178025.htm

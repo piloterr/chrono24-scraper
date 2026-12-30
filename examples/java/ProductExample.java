@@ -14,7 +14,7 @@ public class ProductExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("https://www.chrono24.com/rolex/submariner--id49860660.htm");
+        String query = "query=" + enc("https://www.chrono24.com/rolex/submariner-no-date--id46178025.htm");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/chrono24/product?" + query))

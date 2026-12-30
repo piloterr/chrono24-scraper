@@ -15,7 +15,7 @@ import (
 
 func main() {
 	params := url.Values{}
-	params.Set("query", "https://www.chrono24.com/rolex/submariner--id49860660.htm")
+	params.Set("query", "https://www.chrono24.com/rolex/submariner-no-date--id46178025.htm")
 
 	req, _ := http.NewRequest("GET", "https://api.piloterr.com/v2/chrono24/product?"+params.Encode(), nil)
 	req.Header.Set("x-api-key", os.Getenv("PILOTERR_API_KEY"))

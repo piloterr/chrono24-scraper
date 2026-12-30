@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Chrono24 Scraper API by Piloterr – scrape Chrono24 data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=chrono24-scraper"><img src="images/banner.png" alt="Chrono24 Scraper API by Piloterr – scrape Chrono24 data as JSON" width="100%"></a>
 </p>
 
 # Chrono24 Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=chrono24-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Chrono24 Scraper API** lets you extract public data from Chrono24 as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Chrono24 Product API** — Chrono24 listing API: read a Chrono24 watch listing from its URL, with brand, model, reference, price, currency, case, movement and location.
-- **Chrono24 Search API** — Search Chrono24 listings by keyword and watch filters.
+- **Chrono24 Product API** — Read one Chrono24 watch listing from its URL and get title, price in USD or the page currency, pictures and watch details as JSON.
+- **Chrono24 Search API** — Search Chrono24 watch listings by keyword, brand, model, price and condition, and get names, prices, seller country and links as JSON.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Chrono24 Product API](#chrono24-product-api) | `/v2/chrono24/product` | 100 | Chrono24 listing API |
-| [Chrono24 Search API](#chrono24-search-api) | `/v2/chrono24/search` | 300 | Search Chrono24 listings by keyword and watch filters. |
+| [Chrono24 Product API](#chrono24-product-api) | `/v2/chrono24/product` | 100 | Read one Chrono24 watch listing from its URL and get title, price in USD or the page currency, pictures and watch details as JSON. |
+| [Chrono24 Search API](#chrono24-search-api) | `/v2/chrono24/search` | 300 | Search Chrono24 watch listings by keyword, brand, model, price and condition, and get names, prices, seller country and links as JSON. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=chrono24-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Chrono24 Product API
 
-Chrono24 listing API: read a Chrono24 watch listing from its URL, with brand, model, reference, price, currency, case, movement and location.
+Read one Chrono24 watch listing from its URL and get title, price in USD or the page currency, pictures and watch details as JSON.
 
 `GET | POST https://api.piloterr.com/v2/chrono24/product` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,8 +55,8 @@ Chrono24 listing API: read a Chrono24 watch listing from its URL, with brand, mo
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Chrono24 listing URL containing --id. |
-| `return_page_source` | boolean | — | Return the rendered HTML instead of the parsed listing. |
+| `query` | string | ✅ | URL of a Chrono24 listing, ending with --id and the listing number. |
+| `return_page_source` | boolean | — | Ask for the fetched HTML instead of the parsed listing. |
 
 ### Python example
 
@@ -69,7 +69,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/chrono24/product",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.chrono24.com/rolex/submariner--id49860660.htm",
+        "query": "https://www.chrono24.com/rolex/submariner-no-date--id46178025.htm",
     },
     timeout=120,
 )
@@ -84,20 +84,26 @@ print(json.dumps(data, indent=2, ensure_ascii=False)[:2000])
 ```typescript
 type Chrono24Product = {
   id?: string;
-  sku?: string;
+  sku?: unknown;
+  url?: string;
   name?: string;
   brand?: string;
-  model?: string;
+  image?: string;
+  model?: unknown;
   price?: number;
+  images?: string[];
   currency?: string;
   in_stock?: boolean;
-  case_diameter?: string;
-  case_material?: string;
+  location?: unknown;
+  movement?: unknown;
+  description?: unknown;
+  case_diameter?: unknown;
+  case_material?: unknown;
   price_display?: string;
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.chrono24.com/rolex/submariner--id49860660.htm",
+  "query": "https://www.chrono24.com/rolex/submariner-no-date--id46178025.htm",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/chrono24/product?${params}`, {
@@ -118,7 +124,7 @@ POST https://api.piloterr.com/v2/chrono24/product
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.chrono24.com/rolex/submariner--id49860660.htm"}
+{"query": "https://www.chrono24.com/rolex/submariner-no-date--id46178025.htm"}
 ```
 </details>
 
@@ -128,17 +134,25 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "id": "49860660",
-  "sku": "16613",
-  "name": "Rolex Submariner Date",
-  "brand": "Rolex",
-  "model": "Submariner Date",
-  "price": 12432,
+  "id": "46178025",
+  "sku": null,
+  "url": "https://www.chrono24.com/rolex/submariner-no-date--id46178025.htm",
+  "name": "Rolex Submariner (No Date) Complete Set",
+  "brand": "Rolex Submariner (No Date)",
+  "image": "https://img.chrono24.com/images/uhren/zxs54u6zw12q-8d27f257sikb0nrac4zhsf9l-Square480.jpg",
+  "model": null,
+  "price": 14964,
+  "images": [
+    "https://img.chrono24.com/images/uhren/zxs54u6zw12q-8d27f257sikb0nrac4zhsf9l-Square480.jpg"
+  ],
   "currency": "USD",
-  "in_stock": true,
-  "case_diameter": "40 mm",
-  "case_material": "Gold/Steel",
-  "price_display": "$12,432.00"
+  "in_stock": null,
+  "location": null,
+  "movement": null,
+  "description": null,
+  "case_diameter": null,
+  "case_material": null,
+  "price_display": "$14,964.00"
 }
 ```
 
@@ -146,21 +160,27 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `sku` | string |  |
-| `name` | string |  |
-| `brand` | string |  |
-| `model` | string |  |
-| `price` | integer |  |
-| `currency` | string |  |
-| `in_stock` | boolean |  |
-| `case_diameter` | string |  |
-| `case_material` | string |  |
-| `price_display` | string |  |
+| `id` | string | Chrono24 listing number. |
+| `sku` | null | Reference number of the watch, or null. |
+| `url` | string | URL of the listing. |
+| `name` | string | Title of the listing. |
+| `brand` | string | Brand heading shown by the source. |
+| `image` | string | URL of the main picture. |
+| `model` | null | Model, or null. |
+| `price` | integer | Asking price. |
+| `images` | string[] | Picture URLs read for the listing. |
+| `currency` | string | Currency code of the price. |
+| `in_stock` | boolean | Availability, or null when the source does not say. |
+| `location` | null | Location of the offer, or null. |
+| `movement` | null | Movement, or null. |
+| `description` | null | Seller text of the listing, or null. |
+| `case_diameter` | null | Case diameter, or null. |
+| `case_material` | null | Case material, or null. |
+| `price_display` | string | Price with its currency symbol. |
 
 ## Chrono24 Search API
 
-Search Chrono24 listings by keyword and watch filters.
+Search Chrono24 watch listings by keyword, brand, model, price and condition, and get names, prices, seller country and links as JSON.
 
 `GET | POST https://api.piloterr.com/v2/chrono24/search` · **300 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -168,31 +188,31 @@ Search Chrono24 listings by keyword and watch filters.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | — | Keyword. |
-| `page` | number | — | Page, starting at 1. |
-| `page_size` | number | — | 30, 60, or 120. |
-| `sort_by` | string | — | relevance, price_asc, price_desc, age_desc, or age_asc. |
-| `currency` | string | — | USD, EUR, or GBP. |
-| `language` | string | — | Chrono24 locale, for example en_US or fr_FR. |
-| `max_age_in_days` | number | — | Maximum listing age in days. 0 means no limit. |
-| `manufacturer` | string | — | Brand label or id. Comma-separated for several. |
-| `model` | string | — | Model label or id. Submariner sends ids 1 and 838. |
-| `reference_number` | string | — | Reference added to the keyword. |
+| `query` | string | — | Search keyword. |
+| `page` | number | — | Page number, from 1. |
+| `page_size` | number | — | Listings per page: 30, 60 or 120. |
+| `sort_by` | string | — | Sort order: relevance, price_asc, price_desc, age_desc or age_asc. |
+| `currency` | string | — | Currency code such as USD, EUR or GBP. |
+| `language` | string | — | Chrono24 locale. |
+| `max_age_in_days` | number | — | Maximum listing age in days; 0 means no limit. |
+| `manufacturer` | string | — | Brand label or id; commas for several. |
+| `model` | string | — | Model label or id. |
+| `reference_number` | string | — | Reference number, added to the keyword. |
 | `case_material` | string | — | Case material label or id. |
 | `case_diameter` | string | — | Case diameter label or id. |
 | `dial_color` | string | — | Dial color label or id. |
 | `bracelet_material` | string | — | Bracelet material label or id. |
 | `bracelet_color` | string | — | Bracelet color label or id. |
 | `clasp_material` | string | — | Clasp material label or id. |
-| `styles` | string | — | Style label or id. |
-| `other_attributes` | string | — | Other attribute label or id. |
-| `specials` | string | — | Specials label or id. |
+| `styles` | string | — | Watch style label or id. |
+| `other_attributes` | string | — | Other attribute label or id. Empty by default. |
+| `specials` | string | — | Special offer filter label or id. Empty by default. |
 | `used_or_new` | string | — | used or new, or the Chrono24 id. |
-| `year` | string | — | Year, or several years separated by commas. |
-| `country` | string | — | Seller country code or label. |
-| `price_from` | string | — | Minimum price in the selected currency. |
-| `price_to` | string | — | Maximum price in the selected currency. |
-| `return_page_source` | boolean | — | Return the rendered HTML instead of the parsed object. |
+| `year` | string | — | Year of production, four digits; commas for several. |
+| `country` | string | — | Seller country, two-letter code or label. |
+| `price_from` | string | — | Minimum price in the chosen currency. |
+| `price_to` | string | — | Maximum price in the chosen currency. |
+| `return_page_source` | boolean | — | true returns the page HTML in a result field instead of parsed data. |
 
 ### Python example
 
@@ -205,7 +225,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/chrono24/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "rolex",
+        "query": "rolex submariner",
     },
     timeout=120,
 )
@@ -238,7 +258,7 @@ type Chrono24Search = {
 };
 
 const params = new URLSearchParams({
-  "query": "rolex",
+  "query": "rolex submariner",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/chrono24/search?${params}`, {
@@ -259,7 +279,7 @@ POST https://api.piloterr.com/v2/chrono24/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "rolex"}
+{"query": "rolex submariner"}
 ```
 </details>
 
@@ -294,7 +314,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Listings of the page: id, name, url, price, price_display, currency, location, and brand and image when available. |
 | `results[].id` | string |  |
 | `results[].url` | string |  |
 | `results[].name` | string |  |
@@ -302,7 +322,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].currency` | string |  |
 | `results[].location` | string |  |
 | `results[].price_display` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page, total_results, total_pages and next (chrono24.com address of the following page, or null). |
 | `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -336,7 +356,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Chrono24 plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Chrono24 plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=chrono24-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -352,11 +372,11 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/chrono24/product` **100**, `/v2/chrono24/search` **300**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/chrono24/product` **100**, `/v2/chrono24/search` **300**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=chrono24-scraper) for plans.
 
 ### What data does the Chrono24 API return?
 
-Each endpoint returns structured JSON: **Chrono24 Product** — `id`, `sku`, `name`, `brand`, `model`, `price`; **Chrono24 Search** — `results[]`, `results[].id`, `results[].url`, `results[].name`, `results[].price`, `results[].currency`.
+Each endpoint returns structured JSON: **Chrono24 Product** — `id`, `sku`, `url`, `name`, `brand`, `image`; **Chrono24 Search** — `results[]`, `results[].id`, `results[].url`, `results[].name`, `results[].price`, `results[].currency`.
 
 ### How do I paginate Chrono24 results?
 
@@ -403,20 +423,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=chrono24-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=chrono24-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=chrono24-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=chrono24-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Chrono24 is a trademark of its respective owner. This repository is not affiliated with or endorsed by Chrono24. Examples are released under the MIT license.</sub>

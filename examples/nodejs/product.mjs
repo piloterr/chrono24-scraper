@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node product.mjs
 
 const params = new URLSearchParams({
-  "query": "https://www.chrono24.com/rolex/submariner--id49860660.htm",
+  "query": "https://www.chrono24.com/rolex/submariner-no-date--id46178025.htm",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/chrono24/product?${params}`, {

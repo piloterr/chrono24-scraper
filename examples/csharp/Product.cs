@@ -10,7 +10,7 @@ using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
 http.DefaultRequestHeaders.Add("x-api-key", apiKey);
 
 var query =
-    "query=" + Uri.EscapeDataString("https://www.chrono24.com/rolex/submariner--id49860660.htm");
+    "query=" + Uri.EscapeDataString("https://www.chrono24.com/rolex/submariner-no-date--id46178025.htm");
 
 var response = await http.GetAsync("https://api.piloterr.com/v2/chrono24/product?" + query);
 var body = await response.Content.ReadAsStringAsync();

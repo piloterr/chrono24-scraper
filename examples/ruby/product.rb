@@ -5,7 +5,7 @@ require "net/http"
 require "uri"
 
 uri = URI("https://api.piloterr.com/v2/chrono24/product")
-uri.query = URI.encode_www_form('query' => 'https://www.chrono24.com/rolex/submariner--id49860660.htm')
+uri.query = URI.encode_www_form('query' => 'https://www.chrono24.com/rolex/submariner-no-date--id46178025.htm')
 
 request = Net::HTTP::Get.new(uri)
 request["x-api-key"] = ENV.fetch("PILOTERR_API_KEY")

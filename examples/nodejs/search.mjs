@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node search.mjs
 
 const params = new URLSearchParams({
-  "query": "rolex",
+  "query": "rolex submariner",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/chrono24/search?${params}`, {
